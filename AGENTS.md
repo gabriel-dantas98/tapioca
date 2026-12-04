@@ -152,6 +152,10 @@ Invocação: `/tapioca:animar-modelos-3d-em-pixel-art`.
 
 Ver [SKILL.md](./skills/animar-modelos-3d-em-pixel-art/SKILL.md) e o [guia de reprodução](./skills/animar-modelos-3d-em-pixel-art/references/workflow.md).
 
+### `chrome-extension-development`
+
+Desenvolve, testa e empacota extensões Chrome MV3 com WXT e perfil isolado. Inclui exemplo de autoscroll com Playwright e guia de Chrome DevTools MCP. Ver [SKILL.md](./skills/chrome-extension-development/SKILL.md).
+
 ## Agents
 
 ### `usabilidade-br`

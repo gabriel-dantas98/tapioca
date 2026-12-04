@@ -95,6 +95,24 @@ jobs:
       - run: npm run build
       - run: npm run test:ui -- --reporter=line
 
+  chrome-extension-smoke:
+    name: chrome-extension autoscroll smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: skills/chrome-extension-development/examples/autoscroll
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: skills/chrome-extension-development/examples/autoscroll/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium --no-shell
+      - run: npm test
+
   claude-oneshot:
     name: claude CLI one-shot (shipped prompts)
     runs-on: ubuntu-latest
