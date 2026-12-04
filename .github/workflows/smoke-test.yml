@@ -36,6 +36,8 @@ jobs:
         run: python3 skills/multi-gen/tests/smoke_test.py
       - name: usabilidade-br score smoke
         run: python3 skills/usabilidade-br/tests/smoke_test.py
+      - name: animar-modelos inspect smoke
+        run: python3 skills/animar-modelos-3d-em-pixel-art/tests/smoke_test.py
       - name: install claude CLI
         run: npm install -g @anthropic-ai/claude-code@latest
       - name: claude plugin validate + marketplace harness

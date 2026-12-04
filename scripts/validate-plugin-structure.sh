@@ -67,4 +67,14 @@ test -f skills/aws-secrets/scripts/bootstrap.sh
 test -f skills/aws-secrets/evals/evals.json
 test -x skills/aws-secrets/evals/run_behavior.ts
 
+echo "== animar-modelos-3d-em-pixel-art present =="
+test -f skills/animar-modelos-3d-em-pixel-art/scripts/inspect_3mf.py
+test -f skills/animar-modelos-3d-em-pixel-art/references/workflow.md
+test -f skills/animar-modelos-3d-em-pixel-art/tests/smoke_test.py
+
+echo "== chrome-extension-development present =="
+test -f skills/chrome-extension-development/references/setup.md
+test -f skills/chrome-extension-development/examples/autoscroll/wxt.config.ts
+test -f skills/chrome-extension-development/examples/autoscroll/tests/autoscroll.spec.ts
+
 echo "validate-plugin-structure: OK"
