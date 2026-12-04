@@ -1,0 +1,16 @@
+{
+  "name": "tapioca-autoscroll-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "test": "npm run build && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "wxt": "0.21.5"
+  }
+}

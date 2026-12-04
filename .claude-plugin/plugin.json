@@ -1,7 +1,7 @@
 {
   "name": "tapioca",
-  "description": "We bring the base. You pick the filling. Agent skills and companions for Claude Code — fillings include humanizer-br, usabilidade-br, multi-gen, google-sheets-apps-script, web-vitals-ci, animar-modelos-3d-em-pixel-art, aws-secrets.",
-  "version": "0.6.1",
+  "description": "We bring the base. You pick the filling. Agent skills and companions for Claude Code — fillings include humanizer-br, usabilidade-br, multi-gen, google-sheets-apps-script, web-vitals-ci, animar-modelos-3d-em-pixel-art, aws-secrets, chrome-extension-development.",
+  "version": "0.7.0",
   "icon": "./assets/icon.png",
   "author": {
     "name": "Gabriel Dantas",
@@ -10,5 +10,5 @@
   "homepage": "https://github.com/gabriel-dantas98/tapioca",
   "repository": "https://github.com/gabriel-dantas98/tapioca",
   "license": "MIT",
-  "keywords": ["agent-skills", "claude-code", "cursor", "humanizer", "writing", "editorial", "usabilidade", "ux", "nielsen", "heuristics", "laws-of-ux", "audit", "image-generation", "svg", "logo", "multi-engine", "codex", "cursor-agent", "google-sheets", "google-docs", "apps-script", "spreadsheet", "web-vitals", "lighthouse", "ci", "performance", "blender", "pixel-art", "3mf", "aws", "secrets-manager", "dotenv"]
+  "keywords": ["agent-skills", "claude-code", "cursor", "humanizer", "writing", "editorial", "usabilidade", "ux", "nielsen", "heuristics", "laws-of-ux", "audit", "image-generation", "svg", "logo", "multi-engine", "codex", "cursor-agent", "google-sheets", "google-docs", "apps-script", "spreadsheet", "web-vitals", "lighthouse", "ci", "performance", "blender", "pixel-art", "3mf", "aws", "secrets-manager", "dotenv", "chrome-extension", "manifest-v3", "wxt"]
 }

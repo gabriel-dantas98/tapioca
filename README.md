@@ -121,6 +121,10 @@ Template values use full references:
 DATABASE_URL=secret://payments/prod/checkout-api/database-url
 ```
 
+### `/tapioca:chrome-extension-development`
+
+Build and test Chrome MV3 extensions with WXT and an isolated browser. Includes a [real-browser autoscroll smoke example](./skills/chrome-extension-development/examples/autoscroll/).
+
 ## Install
 
 ### Claude Code
