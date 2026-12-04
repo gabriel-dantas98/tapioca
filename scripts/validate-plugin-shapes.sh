@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Valida shapes jq de plugin.json + marketplace (Claude + Cursor).
-# Fonte única: CI (smoke-test.yml) e .agents/skills/smoke-test-skills/run.sh marketplace.
+# Usado pela validação estrutural e pelo eval estático de Google Sheets.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
