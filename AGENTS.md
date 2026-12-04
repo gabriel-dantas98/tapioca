@@ -61,11 +61,19 @@ tapioca/
 │   │   ├── SKILL.md
 │   │   ├── DESIGN.md
 │   │   └── templates/
-│   └── animar-modelos-3d-em-pixel-art/
+│   ├── animar-modelos-3d-em-pixel-art/
+│   │   ├── SKILL.md
+│   │   ├── examples/
+│   │   ├── references/
+│   │   └── scripts/
+│   └── aws-secrets/
 │       ├── SKILL.md
-│       ├── examples/
-│       ├── references/
-│       └── scripts/        # lighthouserc, workflow job, docs snippet
+│       ├── DESIGN.md
+│       ├── scripts/bootstrap.sh
+│       ├── src/
+│       ├── ui/
+│       ├── tests/
+│       └── evals/
 └── agents/
     ├── humanizer-br.md
     └── usabilidade-br.md
@@ -111,6 +119,14 @@ Invocação: `/tapioca:humanizer-br <texto>` ou via menção natural ("humanize 
 2. **Maritaca rewrite** (opcional): Claude faz a **detecção** dos padrões, mas o **rewrite final** é delegado ao modelo `sabia-3` da [Maritaca](https://www.maritaca.ai), treinado em PT-BR. Ativado quando `MARITACA_API_KEY` está no ambiente. Endpoint: `https://chat.maritaca.ai/api/chat/completions`, header `Authorization: Key <token>`.
 
 Ver [`skills/humanizer-br/SKILL.md`](./skills/humanizer-br/SKILL.md) para o catálogo completo de padrões.
+
+### `aws-secrets`
+
+Abstrai o AWS Secrets Manager com experiência semelhante ao 1Password, sem criar um vault paralelo. Entrega a CLI `tapioca secrets` e uma UI local somente leitura para macOS. Paths usam exatamente `<domain>/<env>/<product>/<key>`; autenticação usa `aws login` e profiles nativos.
+
+A CLI lista, lê, cria, edita, materializa `.env.template` e abre a UI. JSON é validado e armazenado em base64 com tags de conteúdo. Não existe `run`; cada cliente carrega seu próprio ambiente. Não existe delete na CLI ou UI; exclusões são feitas diretamente no console AWS.
+
+Bootstrap: `bash skills/aws-secrets/scripts/bootstrap.sh`. Ver [`skills/aws-secrets/SKILL.md`](./skills/aws-secrets/SKILL.md), [`skills/aws-secrets/DESIGN.md`](./skills/aws-secrets/DESIGN.md) e os evals em `skills/aws-secrets/evals/`.
 
 ### `google-sheets-apps-script`
 

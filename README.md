@@ -22,7 +22,7 @@ Distributable plugin for [Claude Code](https://code.claude.com/docs/en/plugins) 
 <details>
 <summary><strong>PT</strong> — A nossa base, o seu recheio.</summary>
 
-Plugin com skills e agents sob o namespace `tapioca`. A marca é a base; cada skill é um recheio. Algumas fillings são de domínio PT-BR (ex.: `humanizer-br`); outras são agnósticas (ex.: `multi-gen`, `google-sheets-apps-script`, `web-vitals-ci`).
+Plugin com skills e agents sob o namespace `tapioca`. A marca é a base; cada skill é um recheio. Algumas fillings são de domínio PT-BR (ex.: `humanizer-br`); outras são agnósticas (ex.: `multi-gen`, `google-sheets-apps-script`, `web-vitals-ci`, `aws-secrets`).
 
 </details>
 
@@ -96,6 +96,31 @@ Turn a 3MF, STL, or GLB into an animated pixel-art diorama. The skill covers mes
 
 See the [reproduction and adaptation guide](./skills/animar-modelos-3d-em-pixel-art/references/workflow.md).
 
+### `/tapioca:aws-secrets`
+
+Uses AWS Secrets Manager with a 1Password-like developer experience. It ships a macOS CLI and a read-only local UI while AWS remains the source of truth.
+
+- Paths are exactly `<domain>/<env>/<product>/<key>`
+- CLI can list, read, create, edit, inject `.env.template`, and open the UI
+- JSON is validated and stored as tagged base64
+- UI fetches values only on reveal or copy and never persists them
+- No `run` command; each client loads its own environment
+- No delete operation; deletion stays in the AWS console
+
+```bash
+aws login --profile production
+bash skills/aws-secrets/scripts/bootstrap.sh
+tapioca secrets doctor --profile production
+tapioca secrets inject .env.template --output .env --profile production
+tapioca secrets ui --profile production
+```
+
+Template values use full references:
+
+```dotenv
+DATABASE_URL=secret://payments/prod/checkout-api/database-url
+```
+
 ## Install
 
 ### Claude Code
@@ -127,6 +152,7 @@ Harness in `.agents/skills/smoke-test-skills/` — same source as CI:
 ```bash
 .agents/skills/smoke-test-skills/run.sh marketplace                 # token-free
 .agents/skills/smoke-test-skills/run.sh oneshot humanizer-br both   # uses tokens
+.agents/skills/smoke-test-skills/run.sh oneshot aws-secrets both    # uses tokens
 .agents/skills/smoke-test-skills/run.sh all humanizer-br both
 ```
 
@@ -169,7 +195,8 @@ tapioca/
 │   ├── multi-gen/
 │   ├── google-sheets-apps-script/
 │   ├── web-vitals-ci/
-│   └── animar-modelos-3d-em-pixel-art/
+│   ├── animar-modelos-3d-em-pixel-art/
+│   └── aws-secrets/
 └── agents/
     ├── humanizer-br.md
     └── usabilidade-br.md
@@ -184,6 +211,7 @@ tapioca/
 | **v0.3** | `google-sheets-apps-script`, marketplace manifests |
 | **v0.4** | `web-vitals-ci` (Lighthouse CI gate skill + templates) |
 | **v0.5** | `animar-modelos-3d-em-pixel-art` (Blender rig, GLB export, and pixel-art diorama) |
+| **v0.6** | `aws-secrets` CLI, local UI, dotenv injection |
 | next | More fillings; official marketplace submissions |
 
 No hooks, MCP, or LSP in the short term. Skills and agents until the collection justifies more.
