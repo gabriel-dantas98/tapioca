@@ -54,6 +54,15 @@ tapioca/
 │   │   ├── scripts/sheets_agent.py
 │   │   ├── templates/
 │   │   └── evals/
+│   ├── web-vitals-ci/
+│   │   ├── SKILL.md
+│   │   ├── DESIGN.md
+│   │   └── templates/
+│   ├── animar-modelos-3d-em-pixel-art/
+│   │   ├── SKILL.md
+│   │   ├── examples/
+│   │   ├── references/
+│   │   └── scripts/
 │   └── aws-secrets/
 │       ├── SKILL.md
 │       ├── DESIGN.md
@@ -121,6 +130,22 @@ Automação self-service de **Google Sheets** e **Google Docs** via Apps Script 
 Upstream: [gist v2.6](https://gist.github.com/gabriel-dantas98/6ad86b6bfab840703ec214f228c3004b). Registry: `~/.config/google-sheets-agent/`. Evals comportamentais em `evals/evals.json` + `evals/grade_runs.py`; static smoke em `evals/run_static.py`.
 
 Ver [`skills/google-sheets-apps-script/SKILL.md`](./skills/google-sheets-apps-script/SKILL.md) e [`skills/google-sheets-apps-script/DESIGN.md`](./skills/google-sheets-apps-script/DESIGN.md).
+
+### `web-vitals-ci`
+
+Implementa um **gate de regressão de Core Web Vitals (lab)** no CI de um repo web alvo: `@lhci/cli` contra preview local (não produção), budgets calibrados (Perf / LCP / CLS / TBT como proxy de INP), job GitHub Actions e docs de atualização. Templates portáteis em `skills/web-vitals-ci/templates/`.
+
+Invocação: `/tapioca:web-vitals-ci [path]`.
+
+Ver [`skills/web-vitals-ci/SKILL.md`](./skills/web-vitals-ci/SKILL.md) e [`skills/web-vitals-ci/DESIGN.md`](./skills/web-vitals-ci/DESIGN.md).
+
+### `animar-modelos-3d-em-pixel-art`
+
+Transforma uma malha 3MF, STL ou GLB em animação editável e diorama web. Inclui inventário de recursos do 3MF e um exemplo reproduzível com Blender, Godot e Canvas 2D.
+
+Invocação: `/tapioca:animar-modelos-3d-em-pixel-art`.
+
+Ver [SKILL.md](./skills/animar-modelos-3d-em-pixel-art/SKILL.md) e o [guia de reprodução](./skills/animar-modelos-3d-em-pixel-art/references/workflow.md).
 
 ## Agents
 

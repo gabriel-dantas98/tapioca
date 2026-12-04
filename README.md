@@ -22,7 +22,7 @@ Distributable plugin for [Claude Code](https://code.claude.com/docs/en/plugins) 
 <details>
 <summary><strong>PT</strong> — A nossa base, o seu recheio.</summary>
 
-Plugin com skills e agents sob o namespace `tapioca`. A marca é a base; cada skill é um recheio. Algumas fillings são de domínio PT-BR (ex.: `humanizer-br`); outras são agnósticas (ex.: `multi-gen`, `google-sheets-apps-script`, `aws-secrets`).
+Plugin com skills e agents sob o namespace `tapioca`. A marca é a base; cada skill é um recheio. Algumas fillings são de domínio PT-BR (ex.: `humanizer-br`); outras são agnósticas (ex.: `multi-gen`, `google-sheets-apps-script`, `web-vitals-ci`, `aws-secrets`).
 
 </details>
 
@@ -77,6 +77,24 @@ Google Sheets and Google Docs automation via Apps Script (browser mode — no GC
 ```
 
 Upstream: [gist v2.6](https://gist.github.com/gabriel-dantas98/6ad86b6bfab840703ec214f228c3004b).
+
+### `/tapioca:web-vitals-ci`
+
+Teaches the agent how to add a **lab Core Web Vitals regression gate** to another repo's CI: `@lhci/cli` against a local production-like preview (not production), calibrated Perf / LCP / CLS / TBT budgets, GitHub Actions job, and docs for updating thresholds. Portable templates ship under `skills/web-vitals-ci/templates/`.
+
+```text
+/tapioca:web-vitals-ci
+```
+
+### `/tapioca:animar-modelos-3d-em-pixel-art`
+
+Turn a 3MF, STL, or GLB into an animated pixel-art diorama. The skill covers mesh inspection, Blender rigging, GLB verification in Godot, and a Canvas 2D player. The bundled Bumblebee recipe reproduces the eight clips from the original 3MF supplied by the user.
+
+```text
+/tapioca:animar-modelos-3d-em-pixel-art
+```
+
+See the [reproduction and adaptation guide](./skills/animar-modelos-3d-em-pixel-art/references/workflow.md).
 
 ### `/tapioca:aws-secrets`
 
@@ -176,6 +194,8 @@ tapioca/
 │   ├── usabilidade-br/
 │   ├── multi-gen/
 │   ├── google-sheets-apps-script/
+│   ├── web-vitals-ci/
+│   ├── animar-modelos-3d-em-pixel-art/
 │   └── aws-secrets/
 └── agents/
     ├── humanizer-br.md
@@ -189,7 +209,9 @@ tapioca/
 | **v0.1** | `humanizer-br` (skill + agent), plugin format, AGENTS.md |
 | **v0.2** | `usabilidade-br`, `multi-gen` |
 | **v0.3** | `google-sheets-apps-script`, marketplace manifests |
-| **v0.4** | `aws-secrets` CLI, local UI, dotenv injection |
+| **v0.4** | `web-vitals-ci` (Lighthouse CI gate skill + templates) |
+| **v0.5** | `animar-modelos-3d-em-pixel-art` (Blender rig, GLB export, and pixel-art diorama) |
+| **v0.6** | `aws-secrets` CLI, local UI, dotenv injection |
 | next | More fillings; official marketplace submissions |
 
 No hooks, MCP, or LSP in the short term. Skills and agents until the collection justifies more.

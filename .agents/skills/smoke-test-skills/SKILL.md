@@ -23,6 +23,8 @@ Fonte unica: o CI em `.github/workflows/smoke-test.yml` chama o mesmo `run.sh`.
 # sintaxe: run.sh <modo> [skill] [engine]
 #   modo   = marketplace | oneshot | all   (default: all)
 #   skill  = humanizer-br | aws-secrets    (default: humanizer-br)
+#   modo   = marketplace | marketplace-claude | oneshot | all   (default: all)
+#   skill  = humanizer-br                  (default: humanizer-br)
 #   engine = claude | cursor | both        (default: both; so oneshot/all)
 
 .agents/skills/smoke-test-skills/run.sh all humanizer-br both
