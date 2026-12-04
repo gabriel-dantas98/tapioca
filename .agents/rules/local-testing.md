@@ -2,7 +2,7 @@
 
 Toda skill shippada precisa rodar de verdade nos dois alvos do plugin — Claude Code e Cursor — via prompt one-shot, antes de considerar pronta. Marketplace precisa validar e carregar localmente antes do `marketplace add owner/repo` em `main`.
 
-O harness mora em `.agents/skills/smoke-test-skills/`. Ele e a fonte unica: tanto o dev local quanto o CI (`.github/workflows/smoke-test.yml`) chamam o mesmo `run.sh`. Validacao estrutural token-free vive em `scripts/validate-plugin-structure.sh` (CI + `run.sh marketplace`). Nao duplicar o prompt one-shot no YAML.
+O harness mora em `.agents/skills/smoke-test-skills/`. Ele e a fonte unica: tanto o dev local quanto o CI (`.github/workflows/smoke-test.yml`) chamam o mesmo `run.sh`. Validacao estrutural token-free vive em `scripts/validate-plugin-structure.sh` (CI + `run.sh marketplace`). Os checks jq ficam em `scripts/validate-plugin-shapes.sh`, chamado pela validacao estrutural e pelo eval estatico de Google Sheets. Nao duplicar o prompt one-shot no YAML.
 
 ## Como rodar local
 
@@ -36,3 +36,5 @@ O harness mora em `.agents/skills/smoke-test-skills/`. Ele e a fonte unica: tant
 ## Contrato de verificacao
 
 Cada skill registra no `run.sh` o par (prompt, verificador). `humanizer-br` usa `scripts/check-output.sh` (>= 8 padroes detectados, sem emoji decorativo). `aws-secrets` usa `scripts/check-aws-secrets-output.sh` para validar onboarding, comandos, path, base64 e ausência dos comandos proibidos. Skill nova so entra no catalogo de oneshot quando tem verificador deterministico.
+
+`usabilidade-br` tem smoke token-free: `python3 skills/usabilidade-br/tests/smoke_test.py` (score e contrato das leis). Oneshot de CLI continua pendente.

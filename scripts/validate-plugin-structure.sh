@@ -7,17 +7,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-command -v jq >/dev/null 2>&1 || { echo "jq não encontrado" >&2; exit 1; }
-
-echo "== plugin.json =="
-jq -e '.name == "tapioca" and (.version | length > 0)' .claude-plugin/plugin.json
-echo "plugin.json OK"
-
-echo "== marketplace manifests =="
-jq -e '.name == "tapioca" and (.plugins | length > 0) and (.plugins[0].source == "./")' .claude-plugin/marketplace.json
-jq -e '.name == "tapioca" and (.plugins | length > 0) and (.plugins[0].source == "./")' .cursor-plugin/marketplace.json
-jq -e '.skills == "./skills/" and .agents == "./agents/"' .cursor-plugin/plugin.json
-echo "marketplace manifests OK"
+echo "== plugin and marketplace manifests =="
+bash "$ROOT/scripts/validate-plugin-shapes.sh"
 
 echo "== skill frontmatter =="
 for skill in humanizer-br usabilidade-br multi-gen google-sheets-apps-script web-vitals-ci animar-modelos-3d-em-pixel-art aws-secrets; do
@@ -69,6 +60,7 @@ grep -q 'No usable sandbox' skills/web-vitals-ci/SKILL.md
 grep -q 'NO_COLOR' skills/web-vitals-ci/SKILL.md
 node -e "const c=require('./skills/web-vitals-ci/templates/lighthouserc.cjs'); if(!c.ci.collect.settings.chromeFlags) process.exit(1); if(c.ci.collect.chromeFlags) { console.error('top-level collect.chromeFlags should be omitted (NodeRunner ignores it)'); process.exit(1); }"
 
+echo "== aws-secrets present =="
 test -f skills/aws-secrets/package-lock.json
 test -f skills/aws-secrets/DESIGN.md
 test -f skills/aws-secrets/scripts/bootstrap.sh

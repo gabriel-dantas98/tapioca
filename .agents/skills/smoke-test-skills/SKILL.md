@@ -76,4 +76,5 @@ No `run.sh`, registre `(prompt, verificador)` no `case`. Skill so entra com veri
 
 - `humanizer-br` — completo (marketplace + oneshot nos dois engines).
 - `aws-secrets` — completo (evals token-free + marketplace + oneshot nos dois engines).
-- `usabilidade-br`, `multi-gen` — smoke estrutural so; verificador oneshot pendente.
+- `usabilidade-br` — smoke Python em `skills/usabilidade-br/tests/smoke_test.py` (score de duas camadas, dedup, contrato das leis). Oneshot de CLI pendente.
+- `multi-gen` — smoke Python; verificador oneshot pendente.
