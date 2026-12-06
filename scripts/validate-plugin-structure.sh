@@ -10,6 +10,23 @@ cd "$ROOT"
 echo "== plugin and marketplace manifests =="
 bash "$ROOT/scripts/validate-plugin-shapes.sh"
 
+# Lista ordenada de slugs a partir de fillings include … na description (bash 3.2).
+fillings_from_description() {
+  local desc="$1"
+  if [[ "$desc" != *"fillings include "* ]]; then
+    echo "description sem 'fillings include'" >&2
+    return 1
+  fi
+  local rest="${desc#*fillings include }"
+  rest="${rest%.}"
+  local part
+  while IFS= read -r part || [[ -n "$part" ]]; do
+    part="${part#"${part%%[![:space:]]*}"}"
+    part="${part%"${part##*[![:space:]]}"}"
+    [[ -n "$part" ]] && printf '%s\n' "$part"
+  done < <(printf '%s\n' "$rest" | tr ',' '\n') | sort
+}
+
 echo "== skill inventory (disco do skills/) =="
 shopt -s nullglob
 skill_slugs=()
@@ -26,31 +43,53 @@ if ((${#skill_slugs[@]} == 0)); then
   echo "nenhuma skill em skills/" >&2
   exit 1
 fi
-mapfile -t skill_slugs_sorted < <(printf '%s\n' "${skill_slugs[@]}" | sort)
+skill_slugs_sorted=()
+while IFS= read -r _slug; do
+  skill_slugs_sorted+=("$_slug")
+done < <(printf '%s\n' "${skill_slugs[@]}" | sort)
 
 echo "== skill frontmatter =="
 for skill in "${skill_slugs_sorted[@]}"; do
   skill_md="skills/$skill/SKILL.md"
-  head -1 "$skill_md" | grep -q '^---$'
-  grep -q "^name: $skill$" "$skill_md"
-  grep -q '^description:' "$skill_md"
+  if ! head -1 "$skill_md" | grep -q '^---$'; then
+    echo "skills/$skill/SKILL.md sem --- inicial" >&2
+    exit 1
+  fi
+  if ! grep -q "^name: $skill$" "$skill_md"; then
+    echo "skills/$skill/SKILL.md sem name: $skill" >&2
+    exit 1
+  fi
+  if ! grep -q '^description:' "$skill_md"; then
+    echo "skills/$skill/SKILL.md sem description:" >&2
+    exit 1
+  fi
 done
 
-echo "== plugin description lista cada skill =="
-claude_desc="$(jq -r '.description' .claude-plugin/plugin.json)"
-cursor_desc="$(jq -r '.description' .cursor-plugin/plugin.json)"
-for skill in "${skill_slugs_sorted[@]}"; do
-  grep -q "$skill" <<<"$claude_desc" || {
-    echo ".claude-plugin/plugin.json não menciona $skill na description" >&2
+echo "== plugin description fillings == skills/ =="
+disk_fillings="$(printf '%s\n' "${skill_slugs_sorted[@]}")"
+for manifest in .claude-plugin/plugin.json .cursor-plugin/plugin.json; do
+  desc="$(jq -r '.description' "$manifest")"
+  if ! manifest_fillings="$(fillings_from_description "$desc")"; then
+    echo "$manifest: não foi possível ler fillings include na description" >&2
     exit 1
-  }
-  grep -q "$skill" <<<"$cursor_desc" || {
-    echo ".cursor-plugin/plugin.json não menciona $skill na description" >&2
+  fi
+  if [[ "$disk_fillings" != "$manifest_fillings" ]]; then
+    echo "$manifest: fillings na description não batem com skills/ no disco" >&2
+    echo "  disco:" >&2
+    printf '    %s\n' "${skill_slugs_sorted[@]}" >&2
+    echo "  manifest (fillings include …):" >&2
+    printf '%s\n' "$manifest_fillings" | sed 's/^/    /' >&2
     exit 1
-  }
+  fi
 done
 
 echo "== agent frontmatter =="
+for agent in humanizer-br usabilidade-br; do
+  if [[ ! -f "agents/$agent.md" ]]; then
+    echo "agents/$agent.md ausente (agent shipado)" >&2
+    exit 1
+  fi
+done
 shopt -s nullglob
 agent_files=(agents/*.md)
 if ((${#agent_files[@]} == 0)); then
@@ -58,7 +97,15 @@ if ((${#agent_files[@]} == 0)); then
   exit 1
 fi
 for agent_md in "${agent_files[@]}"; do
-  head -1 "$agent_md" | grep -q '^---$'
+  agent_stem="$(basename "$agent_md" .md)"
+  if ! head -1 "$agent_md" | grep -q '^---$'; then
+    echo "$agent_md sem --- inicial" >&2
+    exit 1
+  fi
+  if ! grep -q "^name: $agent_stem$" "$agent_md"; then
+    echo "$agent_md sem name: $agent_stem" >&2
+    exit 1
+  fi
 done
 
 echo "== usabilidade-br fixtures =="
