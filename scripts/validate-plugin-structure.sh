@@ -10,18 +10,55 @@ cd "$ROOT"
 echo "== plugin and marketplace manifests =="
 bash "$ROOT/scripts/validate-plugin-shapes.sh"
 
+echo "== skill inventory (disco do skills/) =="
+shopt -s nullglob
+skill_slugs=()
+for skill_dir in skills/*/; do
+  skill="$(basename "$skill_dir")"
+  skill_md="skills/$skill/SKILL.md"
+  if [[ ! -f "$skill_md" ]]; then
+    echo "skills/$skill sem SKILL.md" >&2
+    exit 1
+  fi
+  skill_slugs+=("$skill")
+done
+if ((${#skill_slugs[@]} == 0)); then
+  echo "nenhuma skill em skills/" >&2
+  exit 1
+fi
+mapfile -t skill_slugs_sorted < <(printf '%s\n' "${skill_slugs[@]}" | sort)
+
 echo "== skill frontmatter =="
-for skill in humanizer-br usabilidade-br multi-gen google-sheets-apps-script web-vitals-ci animar-modelos-3d-em-pixel-art aws-secrets chrome-extension-development; do
-  test -f "skills/$skill/SKILL.md"
-  head -1 "skills/$skill/SKILL.md" | grep -q '^---$'
-  grep -q "^name: $skill$" "skills/$skill/SKILL.md"
-  grep -q '^description:' "skills/$skill/SKILL.md"
+for skill in "${skill_slugs_sorted[@]}"; do
+  skill_md="skills/$skill/SKILL.md"
+  head -1 "$skill_md" | grep -q '^---$'
+  grep -q "^name: $skill$" "$skill_md"
+  grep -q '^description:' "$skill_md"
+done
+
+echo "== plugin description lista cada skill =="
+claude_desc="$(jq -r '.description' .claude-plugin/plugin.json)"
+cursor_desc="$(jq -r '.description' .cursor-plugin/plugin.json)"
+for skill in "${skill_slugs_sorted[@]}"; do
+  grep -q "$skill" <<<"$claude_desc" || {
+    echo ".claude-plugin/plugin.json não menciona $skill na description" >&2
+    exit 1
+  }
+  grep -q "$skill" <<<"$cursor_desc" || {
+    echo ".cursor-plugin/plugin.json não menciona $skill na description" >&2
+    exit 1
+  }
 done
 
 echo "== agent frontmatter =="
-for agent in humanizer-br usabilidade-br; do
-  test -f "agents/$agent.md"
-  head -1 "agents/$agent.md" | grep -q '^---$'
+shopt -s nullglob
+agent_files=(agents/*.md)
+if ((${#agent_files[@]} == 0)); then
+  echo "nenhum agent em agents/" >&2
+  exit 1
+fi
+for agent_md in "${agent_files[@]}"; do
+  head -1 "$agent_md" | grep -q '^---$'
 done
 
 echo "== usabilidade-br fixtures =="
