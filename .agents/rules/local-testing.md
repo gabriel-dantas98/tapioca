@@ -13,6 +13,7 @@ O harness mora em `.agents/skills/smoke-test-skills/`. Ele e a fonte unica: tant
 # so estrutural (token-free)
 .agents/skills/smoke-test-skills/run.sh marketplace
 python3 tests/smoke_plugin_inventory.py
+bash tests/smoke_output_verifiers.sh
 
 # so oneshot
 .agents/skills/smoke-test-skills/run.sh oneshot humanizer-br claude

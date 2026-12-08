@@ -21,11 +21,9 @@ Fonte unica: o CI em `.github/workflows/smoke-test.yml` chama o mesmo `run.sh`.
 
 ```bash
 # sintaxe: run.sh <modo> [skill] [engine]
-#   modo   = marketplace | oneshot | all   (default: all)
-#   skill  = humanizer-br | aws-secrets    (default: humanizer-br)
 #   modo   = marketplace | marketplace-claude | oneshot | all   (default: all)
-#   skill  = humanizer-br                  (default: humanizer-br)
-#   engine = claude | cursor | both        (default: both; so oneshot/all)
+#   skill  = humanizer-br | aws-secrets                        (default: humanizer-br)
+#   engine = claude | cursor | both                            (default: both; so oneshot/all)
 
 .agents/skills/smoke-test-skills/run.sh all humanizer-br both
 .agents/skills/smoke-test-skills/run.sh marketplace
@@ -74,6 +72,7 @@ No `run.sh`, registre `(prompt, verificador)` no `case`. Skill so entra com veri
 
 ## Cobertura atual
 
+- Verificadores de output (`scripts/check-output.sh`, `scripts/check-aws-secrets-output.sh`) — smoke token-free em `tests/smoke_output_verifiers.sh` com fixtures em `tests/fixtures/verifiers/`.
 - `humanizer-br` — completo (marketplace + oneshot nos dois engines).
 - `aws-secrets` — completo (evals token-free + marketplace + oneshot nos dois engines).
 - `usabilidade-br` — smoke Python em `skills/usabilidade-br/tests/smoke_test.py` (score de duas camadas, dedup, contrato das leis). Oneshot de CLI pendente.

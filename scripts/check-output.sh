@@ -52,7 +52,11 @@ fi
 # Emojis citados como exemplo dentro da lista de detecção são esperados
 # (a skill PRECISA mencionar que detectou emojis). Contamos o total; se
 # passar de 6, é uso real (lista de bullets com emojis, headers, etc.).
-emoji_count=$(grep -oE "🚀|💡|✅|🎯|🔥|✨|🎉|⚡|🏆|📌|🔑|💎" "$OUTPUT_FILE" 2>/dev/null | wc -l | tr -d ' ')
+# grep sem match sai 1; com pipefail isso derruba o script antes do PASS.
+emoji_count=0
+if grep -qE "🚀|💡|✅|🎯|🔥|✨|🎉|⚡|🏆|📌|🔑|💎" "$OUTPUT_FILE" 2>/dev/null; then
+  emoji_count=$(grep -oE "🚀|💡|✅|🎯|🔥|✨|🎉|⚡|🏆|📌|🔑|💎" "$OUTPUT_FILE" | wc -l | tr -d ' ')
+fi
 if [[ ${emoji_count:-0} -gt 6 ]]; then
   echo "FAIL: output contains $emoji_count decorative emojis (limit: 6 as quoted examples)" >&2
   exit 1

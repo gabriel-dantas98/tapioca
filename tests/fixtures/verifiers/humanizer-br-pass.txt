@@ -1,0 +1,21 @@
+Detecção (humanizer-br em tests/fixtures/ai-flavored.md):
+
+1. Inflação de significado — serve como prova, papel fundamental no cenário em constante evolução.
+2. Linguagem promocional — interface fluida, intuitiva e poderosa.
+3. Gerúndio raso — garantindo que o usuário entenda.
+4. Paralelismo negativo — não se trata apenas de velocidade, mas de clareza.
+5. Regra dos três — três adjetivos, três itens, três bullets.
+6. Vocabulário inflado — além disso, preenchimento e vocabulário inflado.
+7. Atribuição vaga — especialistas acreditam que sim.
+8. Cobertura midiática — Folha, Estadão e outros veículos de mídia listados.
+9. Title case — heading com Negociações Estratégicas E Parcerias Globais.
+10. Aspas curvas — uso de aspas tipográficas em vez de aspas retas.
+11. Emojis citados como padrão detectado (não decorativos no relatório).
+12. Ganchos dramáticos — por que isso muda tudo; começam a fazer sentido.
+13. Desafios e perspectivas — apesar de seus desafios, fórmula repetida.
+14. Conclusão genérica — futuro promissor e otimista.
+15. Rastro de chatbot — espero ter ajudado; tom de chatbot.
+
+Versão reescrita:
+
+O produto ficou mais claro depois de cortar adjetivos vazios e frases longas.
