@@ -28,7 +28,10 @@ echo "<prompt>" | claude --print --plugin-dir . --allowedTools "Read,Glob,Grep"
 
 Resultado: **15/15 padrões do catálogo detectados** pelo nome (Inflação de significado, Linguagem promocional, Paralelismo negativo, Regra dos três, Gerúndio raso, Atribuição vaga, Vocabulário inflado, Evasão do verbo ser, Ganchos dramáticos, Travessão em excesso, Cobertura midiática listada, Aspas curvas, Negrito decorativo, Emojis decorativos, Title Case, Seção formulaica, Conclusão otimista, Rastros de chatbot, Qualificação empilhada).
 
-Validação determinística pelo `check-output.sh`: fixtures em [`tests/fixtures/verifiers/`](../fixtures/verifiers/) (smoke token-free via `tests/smoke_output_verifiers.sh`).
+Validação pelo `check-output.sh`:
+
+- **Evidência real (one-shot):** [`check-output-claude.txt`](./check-output-claude.txt) — **PASS**.
+- **Fixtures de smoke (token-free):** [`tests/fixtures/verifiers/`](../fixtures/verifiers/) via `tests/smoke_output_verifiers.sh`.
 
 ### 3. Maritaca `sabia-3` — rewrite direto
 
