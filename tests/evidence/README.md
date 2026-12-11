@@ -28,7 +28,10 @@ echo "<prompt>" | claude --print --plugin-dir . --allowedTools "Read,Glob,Grep"
 
 Resultado: **15/15 padrões do catálogo detectados** pelo nome (Inflação de significado, Linguagem promocional, Paralelismo negativo, Regra dos três, Gerúndio raso, Atribuição vaga, Vocabulário inflado, Evasão do verbo ser, Ganchos dramáticos, Travessão em excesso, Cobertura midiática listada, Aspas curvas, Negrito decorativo, Emojis decorativos, Title Case, Seção formulaica, Conclusão otimista, Rastros de chatbot, Qualificação empilhada).
 
-Validação pelo `check-output.sh`: [`check-output-claude.txt`](./check-output-claude.txt) — **PASS**.
+Validação pelo `check-output.sh`:
+
+- **Evidência real (one-shot):** rode `bash scripts/check-output.sh /tmp/out.txt` depois do one-shot acima; a saída deve terminar com `PASS`. Arquivos gerados ficam fora do git (`tests/evidence/*` está no `.gitignore`).
+- **Fixtures de smoke (token-free):** [`tests/fixtures/verifiers/`](../fixtures/verifiers/) via `tests/smoke_output_verifiers.sh`.
 
 ### 3. Maritaca `sabia-3` — rewrite direto
 
@@ -79,7 +82,9 @@ Você é o agent humanizer-br do plugin tapioca.
 3. Aplique a skill. Liste padrões pelo nome do catálogo. Apresente a versão reescrita.
 Sem emojis no output.
 EOF
-bash scripts/check-output.sh /tmp/out.txt
+bash scripts/check-output.sh /tmp/out.txt | tee tests/evidence/check-output-claude.txt
+
+# O diretório tests/evidence/ é gitignored; copie ou arquive localmente se precisar anexar ao PR.
 
 # 3. Maritaca direto (precisa MARITACA_API_KEY com créditos)
 export MARITACA_API_KEY="..."
