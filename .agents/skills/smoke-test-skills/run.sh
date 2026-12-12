@@ -66,7 +66,7 @@ verify_for() {
 
 run_marketplace_structure() {
   log "estrutura do plugin (tests/smoke_plugin_inventory.py)"
-  python3 "$ROOT/tests/smoke_plugin_inventory.py" | tee "$OUT_DIR/structure.txt"
+  python3 "$ROOT/tests/smoke_plugin_inventory.py" 2>&1 | tee "$OUT_DIR/structure.txt"
   ok "plugin structure"
 }
 
