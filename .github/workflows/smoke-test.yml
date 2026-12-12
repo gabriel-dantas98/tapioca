@@ -29,7 +29,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: validate plugin structure + inventory
-        run: python3 tests/smoke_plugin_inventory.py
+        run: |
+          python3 tests/smoke_plugin_inventory.py
+          bash tests/test_plugin_validation_split.sh
       - name: one-shot output verifiers (fixtures)
         run: bash tests/smoke_output_verifiers.sh
       - name: google-sheets static eval
