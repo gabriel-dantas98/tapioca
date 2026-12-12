@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Smoke: inventário do plugin bate com skills/ e agents/ no disco."""
+"""Smoke: inventário do plugin bate com skills/ e agents/ no disco.
+
+Fonte única do inventário (frontmatter, fillings, slug na description).
+Chama scripts/validate-plugin-structure.sh só para presença de artefatos shipados.
+"""
 
 from __future__ import annotations
 
