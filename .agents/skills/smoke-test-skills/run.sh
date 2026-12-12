@@ -65,8 +65,8 @@ verify_for() {
 # --- marketplace (token-free) ----------------------------------------------
 
 run_marketplace_structure() {
-  log "estrutura do plugin (scripts/validate-plugin-structure.sh)"
-  bash "$ROOT/scripts/validate-plugin-structure.sh" | tee "$OUT_DIR/structure.txt"
+  log "estrutura do plugin (tests/smoke_plugin_inventory.py)"
+  python3 "$ROOT/tests/smoke_plugin_inventory.py" 2>&1 | tee "$OUT_DIR/structure.txt"
   ok "plugin structure"
 }
 

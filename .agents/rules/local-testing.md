@@ -2,7 +2,7 @@
 
 Toda skill shippada precisa rodar de verdade nos dois alvos do plugin — Claude Code e Cursor — via prompt one-shot, antes de considerar pronta. Marketplace precisa validar e carregar localmente antes do `marketplace add owner/repo` em `main`.
 
-O harness mora em `.agents/skills/smoke-test-skills/`. Ele e a fonte unica: tanto o dev local quanto o CI (`.github/workflows/smoke-test.yml`) chamam o mesmo `run.sh`. Validacao estrutural token-free vive em `scripts/validate-plugin-structure.sh` (CI + `run.sh marketplace`). Os checks jq ficam em `scripts/validate-plugin-shapes.sh`, chamado pela validacao estrutural e pelo eval estatico de Google Sheets. Nao duplicar o prompt one-shot no YAML.
+O harness mora em `.agents/skills/smoke-test-skills/`. Ele e a fonte unica: tanto o dev local quanto o CI (`.github/workflows/smoke-test.yml`) chamam o mesmo `run.sh`. Validacao estrutural token-free: inventario em `tests/smoke_plugin_inventory.py` (CI + `run.sh marketplace`), que delega presenca de fillings shipados para `scripts/validate-plugin-structure.sh`. Os checks jq ficam em `scripts/validate-plugin-shapes.sh`, chamado pela validacao estrutural e pelo eval estatico de Google Sheets. Nao duplicar o prompt one-shot no YAML.
 
 ## Como rodar local
 
@@ -10,9 +10,8 @@ O harness mora em `.agents/skills/smoke-test-skills/`. Ele e a fonte unica: tant
 # validate + marketplace add ./ + symlink Cursor + oneshot nos dois CLIs
 .agents/skills/smoke-test-skills/run.sh all humanizer-br both
 
-# so estrutural (token-free)
+# so estrutural (token-free) — marketplace ja roda smoke_plugin_inventory
 .agents/skills/smoke-test-skills/run.sh marketplace
-python3 tests/smoke_plugin_inventory.py
 bash tests/smoke_output_verifiers.sh
 
 # so oneshot
