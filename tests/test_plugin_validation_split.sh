@@ -26,6 +26,11 @@ if grep -Eq 'validate-plugin-structure\.sh' "$RUN_SH"; then
   exit 1
 fi
 
+if grep -q 'total-blocking-time' "$STRUCTURE"; then
+  echo "FAIL: checks semânticos de web-vitals-ci em validate-plugin-structure.sh — use skills/web-vitals-ci/tests/smoke_test.py" >&2
+  exit 1
+fi
+
 python3 "$ROOT/tests/test_smoke_plugin_inventory_frontmatter.py"
 
 echo "test_plugin_validation_split: OK"

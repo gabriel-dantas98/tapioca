@@ -28,23 +28,12 @@ test -f skills/google-sheets-apps-script/evals/run_static.py
 
 echo "== web-vitals-ci present =="
 test -f skills/web-vitals-ci/DESIGN.md
+test -f skills/web-vitals-ci/tests/smoke_test.py
 test -f skills/web-vitals-ci/templates/lighthouserc.cjs
 test -f skills/web-vitals-ci/templates/workflow-job.yml
 test -f skills/web-vitals-ci/templates/docs-web-vitals.md
 test -f skills/web-vitals-ci/templates/package-scripts.json
 test -f skills/web-vitals-ci/templates/gitignore-snippet.txt
-grep -q 'total-blocking-time' skills/web-vitals-ci/templates/lighthouserc.cjs
-grep -q 'test:web-vitals' skills/web-vitals-ci/SKILL.md
-grep -q -- '--no-sandbox' skills/web-vitals-ci/templates/lighthouserc.cjs
-grep -q -- '--disable-setuid-sandbox' skills/web-vitals-ci/templates/lighthouserc.cjs
-grep -q -- '--disable-dev-shm-usage' skills/web-vitals-ci/templates/lighthouserc.cjs
-grep -q 'NO_COLOR=1' skills/web-vitals-ci/templates/lighthouserc.cjs
-grep -q 'http://127' skills/web-vitals-ci/templates/lighthouserc.cjs
-grep -q 'settings.chromeFlags' skills/web-vitals-ci/SKILL.md
-grep -q 'node-runner.js' skills/web-vitals-ci/SKILL.md
-grep -q 'No usable sandbox' skills/web-vitals-ci/SKILL.md
-grep -q 'NO_COLOR' skills/web-vitals-ci/SKILL.md
-node -e "const c=require('./skills/web-vitals-ci/templates/lighthouserc.cjs'); if(!c.ci.collect.settings.chromeFlags) process.exit(1); if(c.ci.collect.chromeFlags) { console.error('top-level collect.chromeFlags should be omitted (NodeRunner ignores it)'); process.exit(1); }"
 
 echo "== aws-secrets present =="
 test -f skills/aws-secrets/package-lock.json
