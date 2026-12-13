@@ -77,3 +77,4 @@ No `run.sh`, registre `(prompt, verificador)` no `case`. Skill so entra com veri
 - `aws-secrets` — completo (evals token-free + marketplace + oneshot nos dois engines).
 - `usabilidade-br` — smoke Python em `skills/usabilidade-br/tests/smoke_test.py` (score de duas camadas, dedup, contrato das leis). Oneshot de CLI pendente.
 - `multi-gen` — smoke Python; verificador oneshot pendente.
+- `web-vitals-ci` — smoke Python em `skills/web-vitals-ci/tests/smoke_test.py` (templates LHCI + gotchas de sandbox).
