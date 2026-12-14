@@ -132,6 +132,13 @@ describe("local secrets API", () => {
     });
     expect(localhostOrigin.statusCode).toBe(403);
 
+    const emptyOrigin = await app.inject({
+      method: "GET",
+      url: "/api/secrets",
+      headers: { ...authorizedHeaders, origin: "" },
+    });
+    expect(emptyOrigin.statusCode).toBe(403);
+
     const sameOriginGet = await app.inject({
       method: "GET",
       url: "/api/secrets",

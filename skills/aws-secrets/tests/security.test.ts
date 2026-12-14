@@ -20,6 +20,11 @@ describe("compareSessionToken", () => {
     expect(compareSessionToken(expected.slice(0, -1), expected)).toBe(false);
     expect(compareSessionToken(`${expected}x`, expected)).toBe(false);
   });
+
+  it("rejects empty actual even when expected is empty", () => {
+    expect(compareSessionToken("", "")).toBe(false);
+    expect(compareSessionToken("x", "")).toBe(false);
+  });
 });
 
 describe("loopback header guards", () => {
@@ -28,6 +33,10 @@ describe("loopback header guards", () => {
     expect(isLoopbackHostHeader("127.0.0.1")).toBe(true);
     expect(isLoopbackHostHeader(undefined)).toBe(false);
     expect(isLoopbackHostHeader("localhost:54321")).toBe(false);
+    expect(isLoopbackHostHeader("localhost")).toBe(false);
+    expect(isLoopbackHostHeader("evil.localhost")).toBe(false);
+    expect(isLoopbackHostHeader("evil.localhost:54321")).toBe(false);
+    expect(isLoopbackHostHeader("localhost.evil.com")).toBe(false);
     expect(isLoopbackHostHeader("[::1]:54321")).toBe(false);
     expect(isLoopbackHostHeader("attacker.example")).toBe(false);
   });
@@ -35,6 +44,7 @@ describe("loopback header guards", () => {
   it("allows missing origin or 127.0.0.1 only", () => {
     expect(isLoopbackOriginHeader(undefined)).toBe(true);
     expect(isLoopbackOriginHeader("http://127.0.0.1:54321")).toBe(true);
+    expect(isLoopbackOriginHeader("")).toBe(false);
     expect(isLoopbackOriginHeader("http://localhost:54321")).toBe(false);
     expect(isLoopbackOriginHeader("https://127.0.0.1:54321")).toBe(false);
     expect(isLoopbackOriginHeader("https://evil.example")).toBe(false);
