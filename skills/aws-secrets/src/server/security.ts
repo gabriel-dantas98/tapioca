@@ -1,31 +1,38 @@
-import { timingSafeEqual } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 
 import type { FastifyInstance } from "fastify";
 
-function validToken(actual: string | undefined, expected: string): boolean {
+const LOOPBACK_HOST = /^127\.0\.0\.1(?::\d+)?$/;
+const LOOPBACK_ORIGIN = /^http:\/\/127\.0\.0\.1(?::\d+)?$/;
+
+/** Comparação em tempo constante (digest fixo) — evita vazamento de comprimento no token. */
+export function compareSessionToken(actual: string | undefined, expected: string): boolean {
   if (!actual) return false;
-  const actualBuffer = Buffer.from(actual);
-  const expectedBuffer = Buffer.from(expected);
-  return actualBuffer.length === expectedBuffer.length && timingSafeEqual(actualBuffer, expectedBuffer);
+  const actualDigest = createHash("sha256").update(actual, "utf8").digest();
+  const expectedDigest = createHash("sha256").update(expected, "utf8").digest();
+  return timingSafeEqual(actualDigest, expectedDigest);
 }
 
-function isLoopbackAuthority(value: string | undefined): boolean {
-  return value !== undefined && /^127\.0\.0\.1(?::\d+)?$/.test(value);
+export function isLoopbackHostHeader(value: string | undefined): boolean {
+  return value !== undefined && LOOPBACK_HOST.test(value);
+}
+
+export function isLoopbackOriginHeader(value: string | undefined): boolean {
+  return value === undefined || LOOPBACK_ORIGIN.test(value);
 }
 
 export function registerSecurity(app: FastifyInstance, sessionToken: string): void {
   app.addHook("onRequest", async (request, reply) => {
     if (!request.url.startsWith("/api/")) return;
-    if (!validToken(request.headers["x-tapioca-session"] as string | undefined, sessionToken)) {
+    if (!compareSessionToken(request.headers["x-tapioca-session"] as string | undefined, sessionToken)) {
       await reply.code(401).send({ error: "Sessão local inválida." });
       return;
     }
-    if (!isLoopbackAuthority(request.headers.host)) {
+    if (!isLoopbackHostHeader(request.headers.host)) {
       await reply.code(403).send({ error: "Host local inválido." });
       return;
     }
-    const origin = request.headers.origin;
-    if (origin && !/^http:\/\/127\.0\.0\.1(?::\d+)?$/.test(origin)) {
+    if (!isLoopbackOriginHeader(request.headers.origin)) {
       await reply.code(403).send({ error: "Origem local inválida." });
       return;
     }
